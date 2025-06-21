@@ -4,4 +4,5 @@ AoC2017 are the tasks of the Advent of Code contest run in December 2017. <https
 
 Tasks of the Advent of Code 2017:
 
+- Day 9: Stream Processing
 - Day 10: Knot Hash
