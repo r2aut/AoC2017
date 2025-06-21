@@ -6,17 +6,14 @@ from functools import reduce
 
 
 class Hasher:
-    sparse_hash: list[int]
-    lengths: List[int]
-    curr_pos: int = 0
-    skip_size: int = 0
-    curr_length: int = 0
-    dense_hash: Optional[list[int]]
 
     def __init__(self, list_len: int, lengths: List[int]):
-        self.sparse_hash = list(range(list_len))
-        self.lengths = lengths
-        self.dense_hash = None
+        self.sparse_hash: list[int] = list(range(list_len))
+        self.lengths: List[int] = lengths
+        self.dense_hash: Optional[list[int]] = None
+        self.curr_pos: int = 0
+        self.skip_size: int = 0
+        self.curr_length: int = 0
 
     def __repr__(self):
         return f"{{ lst: {repr(self.sparse_hash)}, length:{self.lengths}, pos:{self.curr_pos}, skip:{self.skip_size} }}"
