@@ -7,4 +7,5 @@ Tasks of the Advent of Code 2017:
 - Day 1: Inverse Captcha
 - Day 9: Stream Processing
 - Day 10: Knot Hash
+- Day 11: Hex Ed
 - Day 16: Permutation Promenade
