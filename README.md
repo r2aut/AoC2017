@@ -9,4 +9,5 @@ Tasks of the Advent of Code 2017:
 - Day 10: Knot Hash
 - Day 11: Hex Ed
 - Day 12: Digital Plumber
+- Day 13: Packet Scanners
 - Day 16: Permutation Promenade
