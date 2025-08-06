@@ -12,3 +12,4 @@ Tasks of the Advent of Code 2017:
 - Day 13: Packet Scanners
 - Day 16: Permutation Promenade
 - Day 17: Spinlock
+- Day 18: Duet
