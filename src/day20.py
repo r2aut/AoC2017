@@ -2,6 +2,7 @@
 
 from typing import Dict, List, Tuple
 import re
+from rich.progress import Progress
 
 
 class Particle:
@@ -59,13 +60,22 @@ class Swarm:
     def append(self, particle: Particle):
         self.particles.append(particle)
 
-    def move(self, ticks=1, allow_collisions=True):
+    def move(self, ticks=1, allow_collisions=True, progress=None):
+
+        if progress:
+            progress_task = progress.add_task("Working...", total=ticks)
+
         for _ in range(ticks):
             for particle in self.particles:
                 particle.move()
             if not allow_collisions:
                 self._check_collisions()
             self.tick += 1
+            if progress:
+                progress.update(progress_task, advance=1)
+
+        if progress:
+            progress.remove_task(progress_task)
 
     def nearest_particle(self) -> Particle:
         return min(self.particles)
@@ -92,18 +102,23 @@ def read_swarm(file) -> Swarm:
 def main():
     file_name = r"puzzles/day20.txt"
 
+    progress = Progress()
+    progress.start()
+
     # Part One
     with open(file_name, encoding="utf-8") as file:
         swarm = read_swarm(file)
-        swarm.move(10000)
+        swarm.move(10000, progress=progress)
         nearest = swarm.nearest_particle()
         print(f"(Part One) Particle number {nearest.number} will stay closest to position <0,0,0>.")
 
     # Part Two
     with open(file_name, encoding="utf-8") as file:
         swarm = read_swarm(file)
-        swarm.move(10000, allow_collisions=False)
+        swarm.move(10000, allow_collisions=False, progress=progress)
         print(f"(Part Two) {len(swarm)} particles are left.")
+
+    progress.stop()
 
 
 if __name__ == "__main__":
