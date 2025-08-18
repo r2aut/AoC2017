@@ -5,6 +5,7 @@ AoC2017 are the tasks of the Advent of Code contest run in December 2017. <https
 Tasks of the Advent of Code 2017:
 
 - Day 1: Inverse Captcha
+- Day 2: Corruption Checksum
 - Day 9: Stream Processing
 - Day 10: Knot Hash
 - Day 11: Hex Ed
