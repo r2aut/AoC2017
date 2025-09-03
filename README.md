@@ -18,3 +18,4 @@ Tasks of the Advent of Code 2017:
 - Day 18: Duet
 - Day 19: A Series of Tubes
 - Day 20: Particle Swarm
+- Day 21: Fractal Art
