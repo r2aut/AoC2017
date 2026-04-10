@@ -1,7 +1,10 @@
-"""Day 13: Packet Scanners"""
+"""Day 13: Packet Scanners."""
+
+# ruff: noqa: S101, ANN201, PLR2004
 
 from io import StringIO
-from src.day13 import read_data, check_fine, get_safe_delay, Firewall
+
+from aoc2017.day13 import Firewall, check_fine, get_safe_delay, read_data
 
 TEST_DATA = """0: 3
 1: 2

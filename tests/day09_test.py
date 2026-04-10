@@ -1,6 +1,8 @@
-"""Day 9: Stream Processing unit tests"""
+"""Day 9: Stream Processing unit tests."""
 
-from src.day09 import filtered_stream, calc_score, calc_garbage
+# ruff: noqa: S101, ANN201
+
+from aoc2017.day09 import calc_garbage, calc_score, filtered_stream
 
 
 def test_part_one():

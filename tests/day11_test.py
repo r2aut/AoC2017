@@ -1,14 +1,16 @@
-"""Day 11: Hex Ed"""
+"""Day 11: Hex Ed."""
 
-from src.day11 import Hexagon, folow_track
+# ruff: noqa: S101, ANN201, PLR2004
 
-TEST1 = str("ne,ne,ne").split(",")
-TEST2 = str("ne,ne,sw,sw").split(",")
-TEST3 = str("ne,ne,s,s").split(",")
-TEST4 = str("se,sw,se,sw,sw").split(",")
+from aoc2017.day11 import Hexagon, folow_track
+
+TEST1 = ["ne", "ne", "ne"]
+TEST2 = ["ne", "ne", "sw", "sw"]
+TEST3 = ["ne", "ne", "s", "s"]
+TEST4 = ["se", "sw", "se", "sw", "sw"]
 
 
-def test_part1():
+def test_day11():
     assert folow_track(Hexagon(), TEST1)[0].distance(Hexagon()) == 3
     assert folow_track(Hexagon(), TEST2)[0].distance(Hexagon()) == 0
     assert folow_track(Hexagon(), TEST3)[0].distance(Hexagon()) == 2

@@ -1,9 +1,14 @@
-"""Day 9: Stream Processing"""
+"""Day 9: Stream Processing."""
+
+from pathlib import Path
+
+from rich.console import Console
+
+from aoc2017.common import P1, P2, stopwatch
 
 
-def filtered_stream(str_stream: str, filter_garbage=True) -> str:
-    """Filter stream from canceled characters and from garbage if needed"""
-
+def filtered_stream(str_stream: str, filter_garbage: bool = True) -> str:  # noqa: FBT001, FBT002
+    """Filter stream from canceled characters and from garbage if needed."""
     garbage = False
     canceled = False
     flt_stream: list[str] = []
@@ -24,8 +29,7 @@ def filtered_stream(str_stream: str, filter_garbage=True) -> str:
 
 
 def calc_score(str_stream: str) -> int:
-    """Calculate the total score of the stream"""
-
+    """Calculate the total score of the stream."""
     level = 0
     score = 0
 
@@ -40,8 +44,7 @@ def calc_score(str_stream: str) -> int:
 
 
 def calc_garbage(srt_stream: str) -> int:
-    """Calculate the number of garbage characters, canceled characters excluded"""
-
+    """Calculate the number of garbage characters, canceled characters excluded."""
     garbage = False
     garbage_count = 0
     for ch in srt_stream:
@@ -56,15 +59,28 @@ def calc_garbage(srt_stream: str) -> int:
     return garbage_count
 
 
+@stopwatch
+def part_one(str_stream: str) -> int:
+    return calc_score(filtered_stream(str_stream))
+
+
+@stopwatch
+def part_two(str_stream: str) -> int:
+    return calc_garbage(filtered_stream(str_stream, filter_garbage=False))
+
+
+@stopwatch
 def main() -> None:
     file_name = r"puzzles/day09.txt"
-    with open(file_name, encoding="utf-8") as file:
+    with Path(file_name).open(encoding="utf-8") as file:
         str_stream = file.readline().strip()
 
-    res1 = calc_score(filtered_stream(str_stream))
-    print(f"The total score is {res1}.")
-    res2 = calc_garbage(filtered_stream(str_stream, filter_garbage=False))
-    print(f"{res2} non-canceled characters are within the garbage.")
+    res_1: int = part_one(str_stream)
+    res_2: int = part_two(str_stream)
+
+    con = Console()
+    con.print(f"{P1} = [green]{res_1}[/green]")
+    con.print(f"{P2} = [green]{res_2}[/green]")
 
 
 if __name__ == "__main__":

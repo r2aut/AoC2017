@@ -1,6 +1,8 @@
-"""Day 17: Spinlock"""
+"""Day 17: Spinlock."""
 
-from src.day17 import Spinlock
+# ruff: noqa: S101, ANN201, PLR2004
+
+from aoc2017.day17 import Spinlock
 
 
 def test_day17():

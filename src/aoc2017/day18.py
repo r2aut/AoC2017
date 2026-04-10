@@ -1,18 +1,21 @@
-"""Day 18: Duet"""
+"""Day 18: Duet."""
 
+from concurrent import futures
+from multiprocessing import Queue, queues
+from pathlib import Path
+from queue import Empty
 from string import ascii_lowercase
 from typing import override
 
-from multiprocessing import Queue
-from multiprocessing import queues
-from queue import Empty
-from concurrent import futures
+from rich.console import Console
+
+from aoc2017.common import P1, P2, stopwatch
 
 
 class SoundCard:
-    """Soundcard from the first part"""
+    """Soundcard from the first part."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.registers: dict[str, int] = {}
         self.sound_freq: int = 0
         self.position: int = 0
@@ -20,62 +23,66 @@ class SoundCard:
         self.terminated: bool = True
         self.counter = 0
 
-    def __repr__(self):
-        return f"{{regs={repr(self.registers)} pos={self.position}}}"
+    def __repr__(self) -> str:
+        return f"{{regs={self.registers} pos={self.position}}}"
 
     def __getitem__(self, reg: str) -> int:
-        """Get value of the register"""
-        assert reg in ascii_lowercase
+        """Get value of the register."""
+        if reg not in ascii_lowercase:
+            mess = f"Wrong name for register {reg}"
+            raise ValueError(mess)
         return self.registers.get(reg, 0)
 
-    def __setitem__(self, reg: str, value: int):
-        """Set value of the register"""
-        assert reg in ascii_lowercase
+    def __setitem__(self, reg: str, value: int) -> None:
+        """Set value of the register."""
+        if reg not in ascii_lowercase:
+            mess = f"Wrong name for register {reg}"
+            raise ValueError(mess)
         self.registers[reg] = value
 
-    def load(self, programm: list):
+    def load(self, programm: list) -> None:
         self.programm = programm.copy()
 
     def get_value(self, arg: str) -> int:
-        """Get value of argument (from register or program)"""
+        """Get value of argument (from register or program)."""
         if arg in ascii_lowercase:
             return self[arg]  # value from register
-        else:
+        else:  # noqa: RET505
             return int(arg)  # value from argument
 
-    def cmd_snd(self, value):
+    def cmd_snd(self, value: int) -> None:
         self.sound_freq = value
         self.position += 1
 
-    def cmd_set(self, reg, value):
+    def cmd_set(self, reg: str, value: int) -> None:
         self[reg] = value
         self.position += 1
 
-    def cmd_add(self, reg, value):
+    def cmd_add(self, reg: str, value: int) -> None:
         self[reg] += value
         self.position += 1
 
-    def cmd_mul(self, reg, value):
+    def cmd_mul(self, reg: str, value: int) -> None:
         self[reg] *= value
         self.position += 1
 
-    def cmd_mod(self, reg, value):
+    def cmd_mod(self, reg: str, value: int) -> None:
         self[reg] %= value
         self.position += 1
 
-    def cmd_rcv(self, reg):
+    def cmd_rcv(self, reg: str) -> None:
         if self.get_value(reg) != 0:
             self.terminated = True
         self.position += 1
 
-    def cmd_jgz(self, reg, value):
+    def cmd_jgz(self, reg: str, value: int) -> None:
         if self.get_value(reg) > 0:
             self.position += value
         else:
             self.position += 1
 
-    def exec_cmd(self):
-        """Execute one command pointed by self.position"""
+    def exec_cmd(self) -> None:
+        """Execute one command pointed by self.position."""
         if 0 <= self.position < len(self.programm):
             instruction = self.programm[self.position]
             cmd, *arg = instruction.split(" ")
@@ -99,22 +106,21 @@ class SoundCard:
             self.terminated = True
 
     def get_first_recovered(self) -> int:
-        """Get the first recovered frequency"""
+        """Get the first recovered frequency."""
         return self.sound_freq
 
     def run(self) -> int:
-        """Run program until terminated"""
+        """Run program until terminated."""
         self.terminated = False
         while not self.terminated:
             self.exec_cmd()
-            # print(self)
         return self.sound_freq
 
 
 class SoundCard2(SoundCard):
-    """Soundcard from the second part"""
+    """Soundcard from the second part."""
 
-    def __init__(self, program_id: int, input_queue: queues.Queue[int], output_queue: queues.Queue[int], timeout=2):
+    def __init__(self, program_id: int, input_queue: queues.Queue[int], output_queue: queues.Queue[int], timeout: int = 2) -> None:
         super().__init__()
         self.program_id: int = program_id
         self.registers["p"] = self.program_id
@@ -122,18 +128,18 @@ class SoundCard2(SoundCard):
         self.output_queue: queues.Queue[int] = output_queue
         self.timeout = timeout
 
-    def get_name(self):
-        """Get name of the process (for debugging)"""
+    def get_name(self) -> str:
+        """Get name of the process (for debugging)."""
         return f"{type(self).__name__}_{self.program_id}"
 
     @override
-    def cmd_snd(self, value):
+    def cmd_snd(self, value: int) -> None:
         self.output_queue.put(value)
         self.counter += 1
         self.position += 1
 
     @override
-    def cmd_rcv(self, reg):
+    def cmd_rcv(self, reg: str) -> None:
         value = self.input_queue.get(timeout=self.timeout)
         self[reg] = value
         self.position += 1
@@ -149,14 +155,16 @@ class SoundCard2(SoundCard):
         return self.counter
 
 
-def part_1(program) -> int:
+@stopwatch
+def part_1(program: list[str]) -> int:
     snd_card = SoundCard()
     snd_card.load(program)
     snd_card.run()
     return snd_card.get_first_recovered()
 
 
-def part_2(program, timeout=2) -> int:
+@stopwatch
+def part_2(program: list[str], timeout: int = 2) -> int:
     queue0: queues.Queue[int] = Queue()
     queue1: queues.Queue[int] = Queue()
     worker0 = SoundCard2(0, queue0, queue1, timeout)
@@ -169,21 +177,22 @@ def part_2(program, timeout=2) -> int:
         future0 = executor.submit(worker0.run)
         future1 = executor.submit(worker1.run)
     _ = future0.result()
-    res_1 = future1.result()
-    return res_1
+    return future1.result()
 
 
-def main():
+@stopwatch
+def main() -> None:
 
     file_name = r"puzzles/day18.txt"
-    with open(file_name, encoding="utf-8") as file:
-        program = [line.strip() for line in file.readlines()]
+    with Path(file_name).open(encoding="utf-8") as file:
+        program = [line.strip() for line in file]
 
     res_1 = part_1(program)
-    print(f"(Part_1) The value of the first recovered frequency is {res_1}")
-
     res_2 = part_2(program, timeout=2)
-    print(f"(Part_2) Program 1 send a value {res_2} times.")
+
+    con = Console()
+    con.print(f"{P1} = [green]{res_1}[/green]")
+    con.print(f"{P2} = [green]{res_2}[/green]")
 
 
 if __name__ == "__main__":

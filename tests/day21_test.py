@@ -1,6 +1,8 @@
-"""Day 21: Fractal Art"""
+"""Day 21: Fractal Art."""
 
-from src.day21 import read_data, prepare_data, Image
+# ruff: noqa: S101, ANN201, PLR2004
+
+from aoc2017.day21 import Image, prepare_data, read_data
 
 
 def test_day21():

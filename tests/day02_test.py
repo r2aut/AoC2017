@@ -1,8 +1,12 @@
-"""Day 2: Corruption Checksum"""
+"""Day 2: Corruption Checksum."""
+
+# ruff: noqa: S101, ANN201, PLR2004
 
 from io import StringIO
+
 import pytest
-from src.day02 import Data, calc_part_1, calc_part_2, get_data
+
+from aoc2017.day02 import Data, get_data, part_one, part_two
 
 
 @pytest.fixture(name="data1")
@@ -25,9 +29,9 @@ def fix_data_2() -> Data:
         return get_data(file)
 
 
-def test_part_1(data1):
-    assert calc_part_1(data1) == 18
+def test_part_one(data1: Data):
+    assert part_one(data1) == 18
 
 
-def test_part_2(data2):
-    assert calc_part_2(data2) == 9
+def test_part_two(data2: Data):
+    assert part_two(data2) == 9

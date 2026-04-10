@@ -1,6 +1,8 @@
-"""Day 14: Disk Defragmentation"""
+"""Day 14: Disk Defragmentation."""
 
-from src.day14 import get_disk_map, part_1, part_2
+# ruff: noqa: S101, ANN201, PLR2004
+
+from aoc2017.day14 import get_disk_map, part_1, part_2
 
 TEST_KEY = "flqrgnkx"
 

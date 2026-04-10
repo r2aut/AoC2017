@@ -3,10 +3,49 @@ name = "aoc2017"
 version = "0.1.0"
 description = "Advent of Code 2017"
 readme = "README.md"
-requires-python = ">=3.12"
-dependencies = [
-    "networkx>=3.5",
-    "networkx-stubs>=0.0.1",
-    "pytest>=8.4.1",
-    "rich>=14.1.0",
-]
+requires-python = ">=3.14"
+dependencies = ["networkx>=3.5", "networkx-stubs>=0.0.1", "rich>=14.1.0"]
+
+[dependency-groups]
+dev = ["pytest>=9.0.1", "ruff>=0.14.7"]
+
+# Здесь регистрируются исполняемые файлы
+[project.scripts]
+# команда = "путь.к.пакету.модуль:функция"
+day01 = "aoc2017.day01:main"
+day02 = "aoc2017.day02:main"
+day03 = "aoc2017.day03:main"
+day04 = "aoc2017.day04:main"
+day05 = "aoc2017.day05:main"
+day08 = "aoc2017.day08:main"
+day09 = "aoc2017.day09:main"
+day10 = "aoc2017.day10:main"
+day11 = "aoc2017.day11:main"
+day12 = "aoc2017.day12:main"
+day13 = "aoc2017.day13:main"
+day14 = "aoc2017.day14:main"
+day16 = "aoc2017.day16:main"
+day17 = "aoc2017.day17:main"
+day18 = "aoc2017.day18:main"
+day19 = "aoc2017.day19:main"
+day20 = "aoc2017.day20:main"
+day21 = "aoc2017.day21:main"
+day22 = "aoc2017.day22:main"
+
+[tool.uv]
+# Важно! uv работает с пакетом, а не с набором файлов
+package = true
+
+[tool.ruff]
+
+# Same as Black.
+line-length = 160
+indent-width = 4
+
+[tool.ruff.lint]
+# Enable Pyflakes (`F`) and a subset of the pycodestyle (`E`) codes by default.
+# Unlike Flake8, Ruff doesn't enable pycodestyle warnings (`W`) or
+# McCabe complexity (`C901`) by default.
+# select = ["E4", "E7", "E9", "F"]
+select = ["ALL"]
+ignore = ["D101", "D102", "D103", "D105", "D107", "D203", "D213"]

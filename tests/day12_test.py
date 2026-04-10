@@ -1,8 +1,10 @@
-"""Day 12: Digital Plumber"""
+"""Day 12: Digital Plumber."""
+
+# ruff: noqa: S101, ANN201, PLR2004
 
 from io import StringIO
-from src.day12 import read_graph, nx
 
+from aoc2017.day12 import nx, read_graph
 
 TEST_GRAPH_STR = """0 <-> 2
 1 <-> 1

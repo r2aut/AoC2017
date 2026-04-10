@@ -1,6 +1,8 @@
-"""Day 18: Duet"""
+"""Day 18: Duet."""
 
-from src.day18 import part_1, part_2
+# ruff: noqa: S101, ANN201, PLR2004
+
+from aoc2017.day18 import part_1, part_2
 
 TEST_PART_1 = """set a 1
 add a 2

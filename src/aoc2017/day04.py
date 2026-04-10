@@ -1,7 +1,16 @@
-"""Day 4: High-Entropy Passphrases"""
+"""Day 4: High-Entropy Passphrases."""
 
-from itertools import combinations
 from collections import Counter
+from itertools import combinations
+from pathlib import Path
+from typing import TYPE_CHECKING
+
+from rich.console import Console
+
+from aoc2017.common import P1, P2, stopwatch
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 type Row = tuple[str, ...]
 type Data = tuple[Row, ...]
@@ -27,7 +36,8 @@ def check_for_no_anagrams(row: Row) -> bool:
     return result
 
 
-def calc_valid_rows(data: Data, validation_rule) -> int:
+@stopwatch
+def calc_valid_rows(data: Data, validation_rule: Callable) -> int:
     cnt = 0
     for row in data:
         if validation_rule(row):
@@ -35,15 +45,16 @@ def calc_valid_rows(data: Data, validation_rule) -> int:
     return cnt
 
 
-def main():
+@stopwatch
+def main() -> None:
     file_name = r"puzzles/day04.txt"
-    with open(file_name, encoding="utf-8") as file:
+    with Path(file_name).open(encoding="utf-8") as file:
         data: Data = tuple(tuple(word for word in line.split()) for line in file)
-
+        con = Console()
         res_1 = calc_valid_rows(data, check_for_no_duplicates)
-        print(f"(Part_1) {res_1} passphrases are valid")
         res_2 = calc_valid_rows(data, check_for_no_anagrams)
-        print(f"(Part_2) {res_2} passphrases are valid")
+        con.print(f"{P1} = [green]{res_1}[/green]")
+        con.print(f"{P2} = [green]{res_2}[/green]")
 
 
 if __name__ == "__main__":

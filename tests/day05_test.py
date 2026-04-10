@@ -1,9 +1,12 @@
-"""Day 5: A Maze of Twisty Trampolines, All Alike"""
+"""Day 5: A Maze of Twisty Trampolines, All Alike."""
+
+# ruff: noqa: S101, ANN201, PLR2004
 
 from io import StringIO
+
 import pytest
 
-from src.day05 import read_proc, part_1, part_2
+from aoc2017.day05 import Program, part_one, part_two, read_proc
 
 TEST_DATA = """0
 3
@@ -16,13 +19,12 @@ TEST_DATA = """0
 @pytest.fixture(name="data")
 def test_read_data():
     with StringIO(TEST_DATA) as file:
-        data = read_proc(file)
-        return data
+        return read_proc(file)
 
 
-def test_part_1(data):
-    assert part_1(data) == 5
+def test_part_one(data: Program):
+    assert part_one(data) == 5
 
 
-def test_part_2(data):
-    assert part_2(data) == 10
+def test_part_two(data: Program):
+    assert part_two(data) == 10

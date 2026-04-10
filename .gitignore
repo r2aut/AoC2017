@@ -6,6 +6,11 @@ dist/
 wheels/
 *.egg-info
 
+.mypy_cache/
+.pytest_cache/
+
+.vscode/
+
 # Virtual environments
 .venv
 uv.lock

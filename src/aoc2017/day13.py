@@ -1,9 +1,17 @@
-"""Day 13: Packet Scanners"""
+"""Day 13: Packet Scanners."""
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Optional
 from math import lcm
+from pathlib import Path
+from typing import TYPE_CHECKING
+
+from rich.console import Console
+
+from aoc2017.common import P1, P2, stopwatch
+
+if TYPE_CHECKING:
+    from io import TextIOBase
 
 
 class Movement(Enum):
@@ -41,19 +49,19 @@ class Firewall:
         return layer_str
 
 
-def get_caught(firewall, time: int, depth: int) -> Optional[bool]:
-    """Check will the packet been cought in exact depth in exact time"""
-
+def get_caught(firewall: Firewall, time: int, depth: int) -> bool | None:
+    """Check will the packet been cought in exact depth in exact time."""
     layer = firewall.layers.get(depth)
     if layer:
         pos = time % ((layer.area_range - 1) * 2)
         return pos == 0
-    else:
+    else:  # noqa: RET505
         return False
 
 
-def check_fine(firewall) -> int:
-    """Check what fine is got for packet with no delay"""
+@stopwatch
+def check_fine(firewall: Firewall) -> int:
+    """Check what fine is got for packet with no delay."""
     result = 0
     for depth, layer in firewall.layers.items():
         time_at_layer = depth
@@ -62,8 +70,8 @@ def check_fine(firewall) -> int:
     return result
 
 
-def check_packet(firewall, delay: int) -> bool:
-    """Check how safe packet moves through firewall with exact delay"""
+def check_packet(firewall: Firewall, delay: int) -> bool:
+    """Check how safe packet moves through firewall with exact delay."""
     for depth in firewall.layers:
         time_at_layer = delay + depth
         if get_caught(firewall, time_at_layer, depth):
@@ -71,9 +79,9 @@ def check_packet(firewall, delay: int) -> bool:
     return True
 
 
-def get_safe_delay(firewall) -> Optional[int]:
-    """Calculate safe delay for the firewall if exists"""
-
+@stopwatch
+def get_safe_delay(firewall: Firewall) -> int | None:
+    """Calculate safe delay for the firewall if exists."""
     # calc max delay to repeat configuration
     depthes = [(d.area_range - 1) * 2 for d in firewall.layers.values()]
     max_delay = lcm(*depthes)
@@ -88,24 +96,26 @@ def get_safe_delay(firewall) -> Optional[int]:
     return result
 
 
-def read_data(file) -> dict[int, int]:
+def read_data(file: TextIOBase) -> dict[int, int]:
     result: dict[int, int] = {}
-    for line in file.readlines():
+    for line in file:
         layer_depth, area_range = line.strip().split(":")
         result[int(layer_depth)] = int(area_range)
     return result
 
 
-def main():
-    with open("puzzles/day13.txt", encoding="utf-8") as file:
+@stopwatch
+def main() -> None:
+    with Path("puzzles/day13.txt").open(encoding="utf-8") as file:
         data = read_data(file)
     firewall = Firewall(data)
 
-    res1 = check_fine(firewall)
-    print(f"(Part One) The severity of the whole trip is {res1}")
+    res_1 = check_fine(firewall)
+    res_2 = get_safe_delay(firewall)
 
-    res2 = get_safe_delay(firewall)
-    print(f"(Part Two) The fewest number of picoseconds is {res2}")
+    con = Console()
+    con.print(f"{P1} = [green]{res_1}[/green]")
+    con.print(f"{P2} = [green]{res_2}[/green]")
 
 
 if __name__ == "__main__":

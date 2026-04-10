@@ -1,11 +1,18 @@
-"""Day 3: Spiral Memory"""
+"""Day 3: Spiral Memory."""
 
 from dataclasses import dataclass
 from itertools import count, pairwise
+from pathlib import Path
+
+from rich.console import Console
+
+from aoc2017.common import P1, P2, stopwatch
 
 
 @dataclass(frozen=True)
 class Position:
+    """Position in the grid."""
+
     x: int
     y: int
 
@@ -13,7 +20,7 @@ class Position:
         return f"({self.x}, {self.y})"
 
     def md(self) -> int:
-        """Manhattane distance to the center"""
+        """Manhattane distance to the center."""
         return abs(self.x) + abs(self.y)
 
 
@@ -27,7 +34,7 @@ class Square:
         return f"{{{self.pos}, {self.number}, {self.n_sum}}}"
 
     def md(self) -> int:
-        """Manhattane distance to the center"""
+        """Manhattane distance to the center."""
         return self.pos.md()
 
 
@@ -55,16 +62,13 @@ class Grid:
     def append(self, pos: Position) -> None:
         if pos not in self.squares:
             number = next(self.count)
-            neighbours = [nb for nb in self.get_heighbours(pos)]
-            if len(neighbours) > 0:
-                v_sum = sum(nb.n_sum for nb in neighbours)
-            else:
-                v_sum = 1
+            neighbours = list(self.get_heighbours(pos))
+            v_sum = sum(nb.n_sum for nb in neighbours) if len(neighbours) > 0 else 1
             square = Square(pos, number, v_sum)
             self.squares[pos] = square
             self.numbers[number] = square
 
-    def get_heighbours(self, pos: Position):
+    def get_heighbours(self, pos: Position) -> list[Square]:
         neighbours: list[Square] = []
         for x_adj in range(-1, 2):
             for y_adj in range(-1, 2):
@@ -74,7 +78,7 @@ class Grid:
                         neighbours.append(self.squares[p])
         return neighbours
 
-    def fill_including(self, item_number) -> None:
+    def fill_including(self, item_number: int) -> None:
         poses = Grid.get_ring_poses(0)
         ring_num = 1
         while len(poses) < item_number:
@@ -85,32 +89,31 @@ class Grid:
             self.append(pos)
 
     @staticmethod
-    def get_ring_poses(ring_number: int):
-
-        def sign(x):
+    def get_ring_poses(ring_number: int) -> list[Position]:  # noqa: C901
+        def sign(x: int) -> int:
             if x < 0:
                 return -1
-            elif x > 0:
+            elif x > 0:  # noqa: RET505
                 return 1
             else:
                 return 0
 
-        def get_side(start: Position, stop: Position):
+        def get_side(start: Position, stop: Position) -> list[Position]:
             result = []
             if start.x == stop.x and start.y != stop.y:
                 x = start.x
                 for y in range(start.y, stop.y, sign(stop.y - start.y)):
-                    result.append(Position(x, y))
+                    result.append(Position(x, y))  # noqa: PERF401
 
             elif start.x != stop.x and start.y == stop.y:
                 y = start.y
                 for x in range(start.x, stop.x, sign(stop.x - start.x)):
-                    result.append(Position(x, y))
+                    result.append(Position(x, y))  # noqa: PERF401
             else:
-                raise ValueError(f"Wrong coordinates {start} {stop}")
+                raise ValueError(f"Wrong coordinates {start} {stop}")  # noqa: EM102, TRY003
             return result
 
-        assert ring_number >= 0
+        assert ring_number >= 0  # noqa: S101
         poses: list = []
 
         if ring_number == 0:
@@ -135,28 +138,32 @@ class Grid:
         return poses
 
 
-def part_1(grid: Grid, number: int) -> int:
-    """Result for part 1"""
+@stopwatch
+def part_one(grid: Grid, number: int) -> int:
+    """Get result for part 1."""
     item = grid.get_item_with_number(number)
     return item.md()
 
 
-def part_2(grid: Grid, number: int) -> int:
-    """Result for part 2"""
+@stopwatch
+def part_two(grid: Grid, number: int) -> int:
+    """Get result for part 2."""
     item = grid.get_item_with_adj_neighb_sum(number)
     return item.n_sum
 
 
-def main():
+@stopwatch
+def main() -> None:
     file_name = r"puzzles/day03.txt"
-    with open(file_name, encoding="utf-8") as file:
+    with Path(file_name).open(encoding="utf-8") as file:
         number = int(file.readline().strip())
     g = Grid(number)
-    res_1 = part_1(g, number)
-    res_2 = part_2(g, number)
+    res_1 = part_one(g, number)
+    res_2 = part_two(g, number)
 
-    print(f"(Part_1) {res_1} steps are required")
-    print(f"(Part_2) {res_2} is the first value")
+    con = Console()
+    con.print(f"{P1} = [green]{res_1}[/green]")
+    con.print(f"{P2} = [green]{res_2}[/green]")
 
 
 if __name__ == "__main__":

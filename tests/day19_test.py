@@ -1,8 +1,10 @@
-"""Day 19: A Series of Tubes"""
+"""Day 19: A Series of Tubes."""
 
-from src.day19 import Runner, Point, part_1, part_2
-
+# ruff: noqa: S101, ANN201, PLR2004, W291
 # pylint: disable = C0303
+
+from aoc2017.day19 import Point, Runner, part_1, part_2
+
 TEST_DATA = """     |          
      |  +--+    
      A  |  C    

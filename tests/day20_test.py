@@ -1,7 +1,10 @@
-"""Day 20: Particle Swarm"""
+"""Day 20: Particle Swarm."""
+
+# ruff: noqa: S101, ANN201
 
 from io import StringIO
-from src.day20 import read_swarm
+
+from aoc2017.day20 import read_swarm
 
 TEST_DATA_1 = """p=< 3,0,0>, v=< 2,0,0>, a=<-1,0,0>
 p=< 4,0,0>, v=< 0,0,0>, a=<-2,0,0>

@@ -1,9 +1,17 @@
-"""Day 22: Sporifica Virus"""
+"""Day 22: Sporifica Virus."""
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Iterable, Iterator, Dict, Optional
+from pathlib import Path
+from typing import TYPE_CHECKING
+
+from rich.console import Console
 from rich.progress import Progress
+
+from aoc2017.common import P1, P2, stopwatch
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable, Iterator
 
 
 class SimpleStatus(Enum):
@@ -13,7 +21,7 @@ class SimpleStatus(Enum):
     def __iter__(self) -> Iterator:
         return self
 
-    def __next__(self) -> "SimpleStatus":
+    def __next__(self) -> SimpleStatus:
         next_status = (self.value + 1) % 2
         return SimpleStatus(next_status)
 
@@ -27,7 +35,7 @@ class ExtendedStatus(Enum):
     def __iter__(self) -> Iterator:
         return self
 
-    def __next__(self) -> "ExtendedStatus":
+    def __next__(self) -> ExtendedStatus:
         next_status = (self.value + 1) % 4
         return ExtendedStatus(next_status)
 
@@ -37,14 +45,14 @@ class Point:
     x: int
     y: int
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator:
         yield self.x
         yield self.y
 
 
 class Space1:
     def __init__(self) -> None:
-        self.space: Dict[Point, SimpleStatus] = {}
+        self.space: dict[Point, SimpleStatus] = {}
         self.min_x: int = 0
         self.max_x: int = 0
         self.min_y: int = 0
@@ -67,7 +75,7 @@ class Space1:
     def __repr__(self) -> str:
         return repr(self.space)
 
-    def __getitem__(self, key) -> SimpleStatus:
+    def __getitem__(self, key: Point) -> SimpleStatus:
         return self.space.get(key, SimpleStatus.CLEAN)
 
     def __setitem__(self, key: Point, value: SimpleStatus) -> None:
@@ -90,12 +98,12 @@ class Space1:
         return bool(self.space)
 
     def infected_no(self) -> int:
-        return len(list(v for v in self.space.values() if v == SimpleStatus.INFECTED))
+        return len([v for v in self.space.values() if v == SimpleStatus.INFECTED])
 
 
 class Space2:
     def __init__(self) -> None:
-        self.space: Dict[Point, ExtendedStatus] = {}
+        self.space: dict[Point, ExtendedStatus] = {}
         self.min_x: int = 0
         self.max_x: int = 0
         self.min_y: int = 0
@@ -122,7 +130,7 @@ class Space2:
     def __repr__(self) -> str:
         return repr(self.space)
 
-    def __getitem__(self, key) -> ExtendedStatus:
+    def __getitem__(self, key: Point) -> ExtendedStatus:
         return self.space.get(key, ExtendedStatus.CLEAN)
 
     def __setitem__(self, key: Point, value: ExtendedStatus) -> None:
@@ -145,7 +153,7 @@ class Space2:
         return bool(self.space)
 
     def infected_no(self) -> int:
-        return len(list(v for v in self.space.values() if v == ExtendedStatus.INFECTED))
+        return len([v for v in self.space.values() if v == ExtendedStatus.INFECTED])
 
 
 def read_data1(lines: Iterable) -> Space1:
@@ -176,11 +184,11 @@ class Direction(Enum):
     DOWN = 2
     LEFT = 3
 
-    def left(self) -> "Direction":
+    def left(self) -> Direction:
         value = (self.value - 1) % 4
         return Direction(value)
 
-    def right(self) -> "Direction":
+    def right(self) -> Direction:
         value = (self.value + 1) % 4
         return Direction(value)
 
@@ -193,9 +201,9 @@ class Carrier1:
         self.counter: int = 0
 
     def __repr__(self) -> str:
-        return f"{str(self.point)} {self.direction.name} {self.counter}"
+        return f"{self.point} {self.direction.name} {self.counter}"
 
-    def burst(self, times=1):
+    def burst(self, times: int = 1) -> None:
 
         for _ in range(times):
             # Phase 1 (turn)
@@ -232,9 +240,9 @@ class Carrier2:
         self.counter: int = 0
 
     def __repr__(self) -> str:
-        return f"{str(self.point)} {self.direction.name} {self.counter}"
+        return f"{self.point} {self.direction.name} {self.counter}"
 
-    def burst(self, times=1):
+    def burst(self, times: int = 1) -> None:  # noqa: C901
 
         for _ in range(times):
             # Phase 1 (turn)
@@ -268,8 +276,8 @@ class Carrier2:
                     self.point = Point(x0 - 1, y0)
 
 
-def part_1(init_map: Iterable, progress: Optional[Progress] = None) -> int:
-    """Part 1 solution"""
+def part_1(init_map: Iterable, progress: Progress | None = None) -> int:
+    """Part 1 solution."""
     times = 10000
     if progress:
         task_id = progress.add_task("Part 1 ...", total=times)
@@ -282,8 +290,8 @@ def part_1(init_map: Iterable, progress: Optional[Progress] = None) -> int:
     return car.counter
 
 
-def part_2(init_map: Iterable, progress: Optional[Progress] = None) -> int:
-    """Part 2 solution"""
+def part_2(init_map: Iterable, progress: Progress | None = None) -> int:
+    """Part 2 solution."""
     times = 10000000
     if progress:
         task_id = progress.add_task("Part 2 ...", total=times)
@@ -296,22 +304,24 @@ def part_2(init_map: Iterable, progress: Optional[Progress] = None) -> int:
     return car.counter
 
 
-def main():
+@stopwatch
+def main() -> None:
 
     file_name = r"puzzles/day22.txt"
     progress = Progress()
     progress.start()
 
-    with open(file_name, encoding="utf-8") as file:
+    with Path(file_name).open(encoding="utf-8") as file:
         res_1 = part_1(file, progress=progress)
 
-    with open(file_name, encoding="utf-8") as file:
+    with Path(file_name).open(encoding="utf-8") as file:
         res_2 = part_2(file, progress=progress)
 
     progress.stop()
 
-    print(f"(Part 1) {res_1} bursts cause a node to become infected.")
-    print(f"(Part 2) {res_2} bursts cause a node to become infected.")
+    con = Console()
+    con.print(f"{P1} = [green]{res_1}[/green]")
+    con.print(f"{P2} = [green]{res_2}[/green]")
 
 
 if __name__ == "__main__":

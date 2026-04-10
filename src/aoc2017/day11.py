@@ -1,13 +1,18 @@
-"""Day 11: Hex Ed"""
+"""Day 11: Hex Ed."""
 
-from dataclasses import dataclass
 from copy import copy
+from dataclasses import dataclass
+from pathlib import Path
+
+from rich.console import Console
+
+from aoc2017.common import P1, P2, stopwatch
 
 
 @dataclass
 class Hexagon:
-    """
-    Implementation of point in a hexagon grid
+    """Implementation of point in a hexagon grid.
+
     https://habr.com/ru/articles/319644/
     https://www.redblobgames.com/grids/hexagons/
 
@@ -18,7 +23,7 @@ class Hexagon:
     y: int = 0  # y axis in north-west direction
     z: int = 0  # z axis in south-west direction
 
-    def move(self, direction: str):
+    def move(self, direction: str) -> None:
         match direction:
             case "n":
                 self.y += 1
@@ -39,15 +44,16 @@ class Hexagon:
                 self.y += 1
                 self.x -= 1
             case _:
-                raise ValueError("Wrong command in the input file")
+                mess = f"Wrong command {direction} in the input file"
+                raise ValueError(mess)
 
-    def distance(self, other: "Hexagon"):
-        """Manhattan distance between two hexagens"""
+    def distance(self, other: Hexagon) -> int:
+        """Manhattan distance between two hexagens."""
         return (abs(self.x - other.x) + abs(self.y - other.y) + abs(self.z - other.z)) // 2
 
 
 def folow_track(h: Hexagon, track: list[str]) -> tuple[Hexagon, Hexagon]:
-    """Find final and furthest hexagons"""
+    """Find final and furthest hexagons."""
     current_hex = copy(h)
     pos: list[Hexagon] = []
     for c in track:
@@ -58,16 +64,23 @@ def folow_track(h: Hexagon, track: list[str]) -> tuple[Hexagon, Hexagon]:
     return current_hex, furthest_hex
 
 
-def main():
+@stopwatch
+def parts(h: Hexagon) -> int:
+    return h.distance(Hexagon())
+
+
+@stopwatch
+def main() -> None:
     file_name = "puzzles/day11.txt"
-    with open(file_name, encoding="utf-8") as file:
+    with Path(file_name).open(encoding="utf-8") as file:
         track = file.readline().strip().split(",")
         h = Hexagon()
         h1, hf = folow_track(h, track)
-        dist1 = h1.distance(Hexagon())
-        print(f"(Part One) The fewest number of steps required to reach child process is {dist1}")
-        dist2 = hf.distance(Hexagon())
-        print(f"(Part Two) The furthest distance the child process reached is {dist2}")
+        res_1 = parts(h1)
+        res_2 = parts(hf)
+        con = Console()
+        con.print(f"{P1} = [green]{res_1}[/green]")
+        con.print(f"{P2} = [green]{res_2}[/green]")
 
 
 if __name__ == "__main__":
