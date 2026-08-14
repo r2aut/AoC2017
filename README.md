@@ -22,3 +22,4 @@ Tasks of the Advent of Code 2017:
 - Day 20: Particle Swarm
 - Day 21: Fractal Art
 - Day 22: Sporifica Virus
+- Day 24: Electromagnetic Moat
