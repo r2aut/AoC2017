@@ -23,3 +23,4 @@ Tasks of the Advent of Code 2017:
 - Day 21: Fractal Art
 - Day 22: Sporifica Virus
 - Day 24: Electromagnetic Moat
+- Day 25: The Halting Problem
