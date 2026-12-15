@@ -10,6 +10,7 @@ Tasks of the Advent of Code 2017:
 - Day 4: High-Entropy Passphrases
 - Day 5: A Maze of Twisty Trampolines, All Alike
 - Day 6: Memory Reallocation
+- Day 7: Recursive Circus
 - Day 9: Stream Processing
 - Day 10: Knot Hash
 - Day 11: Hex Ed
