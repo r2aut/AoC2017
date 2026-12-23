@@ -39,7 +39,7 @@ class State:
             return self.next_state_name_for_1
         return self.next_state_name_for_0
 
-    def get_next_cursor(self, cursor: Address, value: Value) -> Value:
+    def get_next_cursor(self, cursor: Address, value: Value) -> Address:
         if value:
             return cursor + self.move_distance_for_1
         return cursor + self.move_distance_for_0

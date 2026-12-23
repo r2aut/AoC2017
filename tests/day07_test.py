@@ -7,7 +7,7 @@ description. The expected answers are:
 * Part 2 - corrected weight of the unbalanced program, which should be ``60``.
 
 The tests use :class:`io.StringIO` so no external files are required.  They
-also import the public API from :mod:`src.aoc2017.day07` to keep the test
+also import the public API from :mod:`aoc2017.day07` to keep the test
 isolated from implementation details.
 """
 
@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import io
 
-from src.aoc2017.day07 import part_one, part_two
+from aoc2017.day07 import part_one, part_two
 
 EXAMPLE_INPUT = """
 pbga (66)
